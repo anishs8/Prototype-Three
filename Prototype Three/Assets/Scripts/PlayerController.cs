@@ -5,19 +5,23 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody playerRb;
-    public float jumpForce = 10f;
+    public float jumpForce = 10;
     public float gravityModifier = 1.5f;
     public bool isOnGround = true;
+    public bool gameOver = false;
 
     void Start()
     {
         playerRb = GetComponent<Rigidbody>();
-        Physics.gravity *= gravityModifier;
+        if (gravityModifier > 0)
+        {
+            Physics.gravity = new Vector3(0, -9.81f * gravityModifier, 0);
+        }
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && isOnGround)
+        if (Input.GetKeyDown(KeyCode.Space) && isOnGround && !gameOver)
         {
             playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isOnGround = false;
@@ -26,6 +30,14 @@ public class PlayerController : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        isOnGround = true;
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            gameOver = true;
+            Debug.Log("Game Over!");
+        }
+        else if (collision.gameObject.CompareTag("Ground") || collision.gameObject.name == "Ground")
+        {
+            isOnGround = true;
+        }
     }
 }

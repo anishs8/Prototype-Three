@@ -354,6 +354,7 @@
 -analyzer:"/Applications/Unity/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.SourceGenerators.dll"
 "Assets/Scripts/MoveLeft.cs"
 "Assets/Scripts/PlayerController.cs"
+"Assets/Scripts/RepeatBackground.cs"
 "Assets/Scripts/SpawnManager.cs"
 -langversion:9.0
 /deterministic
